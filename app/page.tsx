@@ -10,15 +10,25 @@ import { LocationTag } from "@/components/ui/location-tag";
 import { Button } from "@/components/ui/button";
 import { ServicesSection } from "@/components/ui/services-section";
 import { GlassNavbar } from "@/components/ui/glass-navbar";
+import { LeadPopup } from "@/components/ui/lead-popup";
+
+import { WhatsAppButton } from "@/components/ui/whatsapp-button";
+import { Testimonials } from "@/components/ui/testimonials";
 
 export default function Home() {
   const [isLoading, setIsLoading] = useState(true);
   const [authOpen, setAuthOpen] = useState(false);
+  const [showLeadPopup, setShowLeadPopup] = useState(false);
+  const [showWhatsApp, setShowWhatsApp] = useState(false);
 
   useEffect(() => {
     // Show preloader for exactly 2.5 seconds
     const timer = setTimeout(() => {
       setIsLoading(false);
+      // Show lead popup 3.5s after preloader finishes
+      setTimeout(() => setShowLeadPopup(true), 3500);
+      // Show WhatsApp button 4s after preloader finishes (so 0.5s after popup)
+      setTimeout(() => setShowWhatsApp(true), 4000);
     }, 2500);
     return () => clearTimeout(timer);
   }, []);
@@ -36,6 +46,9 @@ export default function Home() {
           {/* Section 0: Navbar */}
           <GlassNavbar />
 
+          <LeadPopup isOpen={showLeadPopup} onClose={() => setShowLeadPopup(false)} />
+          <WhatsAppButton show={showWhatsApp} />
+
           {/* Section 1: Hero */}
           <HeroGeometric
             badge="India's Leading Agency"
@@ -46,22 +59,14 @@ export default function Home() {
           {/* Section 2: Services */}
           <ServicesSection />
 
-          {/* Section 3: Contact & Location (Replaced) */}
+          {/* Section 3: Testimonials */}
+          <Testimonials />
+
+          {/* Section 4: Contact & Location */}
           <section className="container mx-auto px-4 md:px-6 py-20">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-              {/* Column 1: Auth Trigger */}
-              <div className="flex flex-col items-center lg:items-start text-center lg:text-left space-y-6">
-                <h2 className="text-3xl font-bold">Ready to Scale?</h2>
-                <p className="text-white/60 max-w-md">
-                  Join Calistic Media today and unlock premium influencer marketing strategies for your brand.
-                </p>
-                <Button
-                  onClick={() => setAuthOpen(true)}
-                  className="bg-gradient-to-r from-indigo-500 to-rose-500 text-white font-medium px-8 py-6 text-lg rounded-full hover:opacity-90 transition-opacity"
-                >
-                  Sign In or Join Now
-                </Button>
-              </div>
+              {/* Column 1: Empty Spacer (or removed content) */}
+              <div className="hidden lg:block lg:flex-1" />
 
               {/* Column 2: Location Tag */}
               <div className="flex flex-col items-center lg:items-end gap-8">
